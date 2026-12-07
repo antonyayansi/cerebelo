@@ -1,6 +1,19 @@
-# Cerebelo
+<p align="center">
+  <img src="src-tauri/icons/icon.png" alt="Cerebelo" width="96" />
+</p>
+
+<h1 align="center">Cerebelo</h1>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/open%20source-Apache%202.0-brightgreen" alt="Open source, Apache 2.0" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License Apache 2.0" /></a>
+</p>
 
 Cerebelo is a lightweight desktop Markdown notes app built with Tauri, Vue, and TypeScript. Notes remain regular `.md` files in a folder you choose, so they can be opened by other editors and tools.
+
+<p align="center">
+  <img src="docs/screenshot.jpg" alt="Cerebelo: notes list, Markdown editor, preview, and agent panel" width="100%" />
+</p>
 
 ## Features
 
@@ -35,3 +48,8 @@ npm run tauri build
 Tauri is configured to produce its supported bundle formats for macOS, Windows, or Linux. Native installers must be built on the corresponding operating system.
 
 Pushing a `v*` tag or manually starting the **Desktop installers** workflow builds a macOS DMG, Windows MSI/NSIS installers, and Linux DEB/AppImage packages, then publishes them as workflow artifacts.
+
+## Contact
+
+- Instagram: [@ydkira](https://instagram.com/ydkira)
+- X: [@ydkmoonx](https://x.com/ydkmoonx)
