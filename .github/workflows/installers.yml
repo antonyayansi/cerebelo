@@ -118,6 +118,7 @@ jobs:
           name: Cerebelo ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
           draft: false
           prerelease: false
+          overwrite_files: true
           fail_on_unmatched_files: false
           body: |
             Cerebelo 0.1 desktop installers.
