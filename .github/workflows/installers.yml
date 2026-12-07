@@ -25,18 +25,29 @@ permissions:
   contents: write
 
 jobs:
+  select:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.set.outputs.matrix }}
+    steps:
+      - id: set
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PLATFORM: ${{ inputs.platform }}
+        run: |
+          all='{"include":[{"platform":"macos","runner":"macos-latest"},{"platform":"windows","runner":"windows-latest"},{"platform":"linux","runner":"ubuntu-22.04"}]}'
+          case "$EVENT_NAME:$PLATFORM" in
+            workflow_dispatch:macos) matrix='{"include":[{"platform":"macos","runner":"macos-latest"}]}' ;;
+            workflow_dispatch:windows) matrix='{"include":[{"platform":"windows","runner":"windows-latest"}]}' ;;
+            workflow_dispatch:linux) matrix='{"include":[{"platform":"linux","runner":"ubuntu-22.04"}]}' ;;
+            *) matrix="$all" ;;
+          esac
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
   build:
+    needs: select
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - platform: macos
-            runner: macos-latest
-          - platform: windows
-            runner: windows-latest
-          - platform: linux
-            runner: ubuntu-22.04
-    if: github.event_name != 'workflow_dispatch' || inputs.platform == 'all' || inputs.platform == matrix.platform
+      matrix: ${{ fromJson(needs.select.outputs.matrix) }}
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v4
@@ -104,7 +115,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
-          name: Cerebelo ${{ github.ref_name }}
+          name: Cerebelo ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
           draft: false
           prerelease: false
           fail_on_unmatched_files: false
