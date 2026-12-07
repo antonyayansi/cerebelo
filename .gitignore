@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Internal planning notes. They stay on disk and are not part of the public project.
+ARCHITECTURE.md
+DECISIONS.md
+ROADMAP.md
